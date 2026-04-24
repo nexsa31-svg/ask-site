@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Sürpriz</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 400px;
+    margin: auto;
+    margin-top: 30vh;
+    background: rgba(0,0,0,0.3);
+    padding: 25px;
+    border-radius: 20px;
+}
+
+input {
+    padding: 12px;
+    width: 80%;
+    border-radius: 10px;
+    border: none;
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#yesBtn {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+#noBtn {
+    background-color: #444;
+    color: white;
+    position: absolute;
+}
+
+.hidden {
+    display: none;
+}
+
+/* SHAKE */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+.shake {
+    animation: shake 0.3s;
+}
+
+/* FLOATING HEARTS */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    color: red;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* CLICK HEART BURST */
+.burst-heart {
+    position: fixed;
+    color: red;
+    animation: burst 1s ease-out forwards;
+}
+
+@keyframes burst {
+    0% { transform: scale(1) translate(0,0); opacity: 1; }
+    100% { transform: scale(2) translate(var(--x), var(--y)); opacity: 0; }
+}
+
+/* MOBILE FIX */
+@media (max-width: 600px) {
+    .container {
+        margin-top: 25vh;
+    }
+
+    button {
+        width: 80%;
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="step1">
+    <h2>Bizim tanışma tarihimiz 😘</h2>
+    <input type="text" id="answer" placeholder="GG.AA.YYYY">
+    <br>
+    <button onclick="checkAnswer()">Gönder</button>
+</div>
+
+<div class="container hidden" id="step2">
+    <h2>❤️ GÜZELLER GÜZELİ KÜBRAMM ❤️<br>
+    BANA EFEKTİSİZ ANLIK VE KURABİYE YAPARMISIN??</h2>
+
+    <button id="yesBtn" onclick="loveExplosion()">EVET 💖</button>
+    <button id="noBtn">HAYIR 😅</button>
+</div>
+
+<script>
+function checkAnswer() {
+    let input = document.getElementById("answer");
+    let answer = input.value;
+
+    if(answer === "22.02.2026") {
+        document.getElementById("step1").classList.add("hidden");
+        document.getElementById("step2").classList.remove("hidden");
+    } else {
+        input.classList.add("shake");
+        setTimeout(() => input.classList.remove("shake"), 300);
+    }
+}
+
+/* HAYIR KAÇMA */
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("touchstart", moveButton);
+noBtn.addEventListener("mouseover", moveButton);
+
+function moveButton() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+/* FLOAT HEARTS */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 400);
+
+/* EVET = KALP PATLAMASI */
+function loveExplosion() {
+    for(let i = 0; i < 25; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("burst-heart");
+        heart.innerHTML = "❤️";
+
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+
+        const x = (Math.random() - 0.5) * 400 + "px";
+        const y = (Math.random() - 0.5) * 400 + "px";
+
+        heart.style.setProperty('--x', x);
+        heart.style.setProperty('--y', y);
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 1000);
+    }
+
+    setTimeout(() => {
+        window.location.href = "https://www.tiktok.com/@dailyllaughter/video/7394260345566661921?is_from_webapp=1&sender_device=pc&web_id=7632435019902010898";
+    }, 1200);
+}
+</script>
+
+</body>
+</html>
